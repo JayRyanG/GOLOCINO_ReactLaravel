@@ -1,35 +1,65 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  let studentName: string = "James Ryan Golocino";
+  let age: number = 67;
+  let isActive: boolean = false;
+  console.log("Status:", isActive)
 
+  let status: "Active" | "Inactive";
+  status = "Active";
+  let gradeLevel: "Grade 7" | "Grade 8" | "Grade 9";
+  gradeLevel = "Grade 9";
+
+  function getRemarks(score: number): string {
+    if (score >= 90) {
+      return("Excellent")
+    } else if (score >= 75) {
+      return("Passed")
+    } else {
+      return("Failed")
+    }
+  }
+  console.log("Remarks:", getRemarks(99))
+
+  interface Student {
+    name: string;
+    age: number;
+    gradeLevel: string;
+    status: "Active" | "Inactive";
+    score: number;
+  }
+  let student1: Student = {
+    name: "James Ryan Golocino",
+    age: 67,
+    gradeLevel: "Grade 9",
+    status: "Active",
+    score: 99
+  };
+  console.log(student1)
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <> {/*Fragment*/}
+    <h1 className='font-mono font-bold text-3xl bg-clip-text text-transparent bg-linear-to-b from-red-600 via-yellow-400 to-red-600'>Student Profiles</h1>
+    <br />
+      <div className='flex items-center flex-col'>
+        <div className='flex flex-col items-start w-md'>
+          <p className='font-mono text-xl'>Student Name: {studentName}</p>
+          <p className='font-mono text-xl'>Age: {age}</p>
+          <p className='font-mono text-xl'>Grade Level: {gradeLevel}</p>
+          <p className='font-mono text-xl'>Is Active: {isActive ? "Yes" : "No"}</p>
+          <p className='font-mono text-xl'>Status: {status}</p>
+        </div>
+        <br />
+        <div className='flex flex-col items-start w-md'>
+          <p className='font-mono text-xl'>Student Name: {student1.name}</p>
+          <p className='font-mono text-xl'>Age: {student1.age}</p>
+          <p className='font-mono text-xl'>Is Active: {student1.gradeLevel}</p>
+          <p className='font-mono text-xl'>Status: {student1.status}</p>
+          <p className='font-mono text-xl'>Score: {student1.score}</p>
+          <p className='font-mono text-xl'>Status: {getRemarks(student1.score)}</p>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
-
 export default App
